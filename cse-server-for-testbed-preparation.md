@@ -19,4 +19,9 @@
 
 - python-virtualenv
 
+##Analyze docker and vagrant option.
+
+On beagle there are no real choice. The kernel on SLES11 is 3.0 which is not supported by docker (first version usable is 3.8). 
+No problem to install vagrant rpm version 1.7.2.
+
  
