@@ -11,17 +11,19 @@
 ##Software needed by Daniele Tartarini
 
 - matlab : installed.
-- taverna server : 
-- octave : already installed. Need other components ??
-
+- taverna server : installed
+- octave : installed
+- intel fortran : license from the university. 
 
 ##Software needed by VPH-HF and installed on cse server in addition to the one which were installed before.
 
-- python-virtualenv
+- python-virtualenv : installed
 
 ##Analyze docker and vagrant option.
 
 On beagle there are no real choice. The kernel on SLES11 is 3.0 which is not supported by docker (first version usable is 3.8). 
 No problem to install vagrant rpm version 1.7.2.
 
- 
+##Group and user
+
+To simplify and be a little bit more secure on who is doing what, a group called vphhf were created. 
