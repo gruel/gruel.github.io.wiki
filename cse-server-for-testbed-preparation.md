@@ -29,7 +29,7 @@ No problem to install vagrant rpm version 1.7.2.
 
 To simplify and be a little bit more secure on who is doing what, a group called vphhf were created.
 
-##Tomcat installation.
+##Tomcat and taverna server installations.
 
 A script called vphhf_testbed.sh is provided and will do some part of the installation. Unfortunately all the part related to secure tomcat and taverna-server has to be done manually.
 
@@ -109,6 +109,7 @@ modify in:
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8444" />
 
 Save the file and start the Tomcat server with the _startup.sh__ script locate in the __bin__ directory.
-You can check that the secure connection is up by going to the webpage [http://localhost:8444](http://localhost:8444). you should see Tomcat webpage if everything worked as expected.
+You can check that the secure connection is up by going to the webpage [https://localhost:8444](https://localhost:8444). you should see Tomcat webpage if everything worked as expected.
     
-    
+###Taverna installation 
+
