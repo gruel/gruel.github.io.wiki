@@ -1,11 +1,12 @@
 ##List of things todo
 
-1. create account for vph-hf testbed : vphhfdev
-2. Contact the developers and do a list of the software and version needed.
-3. Verify that the necessary software are available
-4. If software with version available on package manager use it. If not install it manually and wrote a script to redo it if needed.
-5. Create a docker image for it based on the same system.
-6. Create DB needed by the different VPH-HF pieces
+1. create an account for vph-hf testbed : vphhfdev DONE
+2. create a group to let the devs connected to it and play with it.
+3. Contact the developers and do a list of the software and version needed. DONE
+4. Verify that the necessary software are available DONE
+5. If software with version available on package manager use it. If not install it manually and wrote a script to redo it if needed. DONE
+6. Create a docker/vagrant image for it based on the same system.
+7. Create DB needed by the different VPH-HF pieces (for now SQLITE so no need)
 
 
 ##Software needed by Daniele Tartarini
@@ -30,7 +31,7 @@ To simplify and be a little bit more secure on who is doing what, a group called
 
 ##Tomcat installation.
 
-A script called vphhf_testbed.sh is provided and will do some part of the installation. Unfortunatly all the part related to secure tomcat and taverna-server has to be done manually.
+A script called vphhf_testbed.sh is provided and will do some part of the installation. Unfortunately all the part related to secure tomcat and taverna-server has to be done manually.
 
 ###Configure Tomcat to support SSL
 
@@ -38,4 +39,76 @@ A script called vphhf_testbed.sh is provided and will do some part of the instal
 
 For the time being, we will configure Tomcat with a self-signed certificate. To do it:
 
-    keytool -genkey -alias mkyong -keyalg RSA -keystore <path_where_you_want_install>
+    
+    keytool -genkey -alias vphhf -keyalg RSA -keysize 2048  -keystore vphhfkeystore
+
+    Enter keystore password:  
+    Re-enter new password: 
+    What is your first and last name?
+       [Unknown]:  Nicolas Gruel
+    What is the name of your organizational unit?
+       [Unknown]:  cse
+    What is the name of your organization?
+       [Unknown]:  Insigneo
+    What is the name of your City or Locality?
+       [Unknown]:  Sheffield
+    What is the name of your State or Province?
+       [Unknown]:  South Yorkshire
+    What is the two-letter country code for this unit?
+       [Unknown]:  UK
+    Is CN=Nicolas Gruel, OU=cse, O=Insigneo, L=Sheffield, ST=South Yorkshire, C=UK correct?
+       [no]:  yes
+
+    Enter key password for <vphhf>
+        (RETURN if same as keystore password):
+
+The certificate called **vphhfkeystore** is created in the directory where you run the keytool software. You can move the file vphhfkeystore somewhere else for example in the same directory than Tomcat configuration.
+
+The next step is to configure Tomcat connector to use this certificate. 
+
+####Connector configuration
+
+The connector configuration is done inside the __<path_tomcat_installation>/conf/server.xml__ file.
+You need to add an element to the XML file. Tomcat need to be stopped before doing the modifications.
+Since this is a testbed and that we have other server running on the machine, we will not use the classical port 8080 and 8443 for the unsecure and secure (SSL) Tomcat but the ports 8081 and 8444 respectively.
+
+The new connector for SSL should be after the comments:
+
+    <!-- Define a SSL HTTP/1.1 Connector on port 8443
+         This connector uses the BIO implementation that requires the JSSE
+         style configuration. When using the APR/native implementation, the
+         OpenSSL style configuration is required as described in the APR/native
+         documentation -->
+
+Copy the following connector:
+
+    <Connector port="8444" protocol="HTTP/1.1" SSLEnabled="true"
+               maxThreads="150" scheme="https" secure="true"
+               clientAuth="false" sslProtocol="TLS" 
+               keystoreFile="/home/gruel/vphhf/apache-tomcat-7.0.59/conf/vphhfkeystore"
+               keystorePass="cYPMEBOtEKyp" />
+
+to modify the port (for the connector above it is already done) we need to update two other elements:
+
+    <Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8444" />
+
+should be modify as:
+
+    <Connector port="8081" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8444" />
+
+and:
+
+    <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
+
+modify in:
+    
+    <Connector port="8009" protocol="AJP/1.3" redirectPort="8444" />
+
+Save the file and start the Tomcat server with the _startup.sh__ script locate in the __bin__ directory.
+You can check that the secure connection is up by going to the webpage [http://localhost:8444](http://localhost:8444). you should see Tomcat webpage if everything worked as expected.
+    
+    
