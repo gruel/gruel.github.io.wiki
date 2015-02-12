@@ -26,4 +26,16 @@ No problem to install vagrant rpm version 1.7.2.
 
 ##Group and user
 
-To simplify and be a little bit more secure on who is doing what, a group called vphhf were created. 
+To simplify and be a little bit more secure on who is doing what, a group called vphhf were created.
+
+##Tomcat installation.
+
+A script called vphhf_testbed.sh is provided and will do some part of the installation. Unfortunatly all the part related to secure tomcat and taverna-server has to be done manually.
+
+###Configure Tomcat to support SSL
+
+####keystore creation.
+
+For the time being, we will configure Tomcat with a self-signed certificate. To do it:
+
+    keytool -genkey -alias mkyong -keyalg RSA -keystore <path_where_you_want_install>
