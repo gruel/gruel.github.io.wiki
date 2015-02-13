@@ -113,7 +113,25 @@ You can check that the secure connection is up by going to the webpage [https://
     
 ###Taverna installation 
 
-When Tomcat is installed and secured as descrbe above. The installation of taverna server consist in downloading Taverna-server file (war format) and copying it in the __webapps__ directory located in the apache tomcat main directory **when tomcat is running**.
+####Configure the system to secure taverna server usage.
+
+The documentation to realize it is located on the [mygrid webpage](http://dev.mygrid.org.uk/wiki/display/tav250/Installation+Guide). It consist mainly in the installation of a secured Tomcat  
+and some change in the sudo users so other people can run the java executable. This has to be done by giving some permission. In the documentation it is advised to use visudo to do it but (on ubuntu at least) it is better to create a file name __taverna__ with the permission __0440__ in the directory __/etc/sudoers.d/__. This file will contains the following rules:
+
+    #Taverna configuration to have a secure taverna server
+    #The directives are coming from Taverna documentation: 
+    # http://dev.mygrid.org.uk/wiki/display/tav250/Installation+Guide
+
+    Defaults:taverna   !lecture, timestamp_timeout=0, passwd_tries=1
+    Runas_Alias       TAV = %vphhf
+    taverna            ALL=(TAV) NOPASSWD: ALL
+    
+taverna is the username of the account which will run taverna and vphhf is the name of group which can use Taverna Server.
+
+When this is done you can install Taverna Server inside Tomcat.
+
+####Taverna Server installation as Tomcat plugin
+When Tomcat is installed and secured as describe above. The installation of taverna server consist in downloading Taverna-server file (war format) and copying it in the __webapps__ directory located in the apache tomcat main directory **when tomcat is running**.
 
 Start tomcat:
     
@@ -128,19 +146,4 @@ Download Taverna server:
 Move this file to the webapps directory:
 
     > mv TavernaServer-$taverna_server_version.war $TOMCAT_DIR/webapps/taverna-server.war
-
-####Configure the system to secure taverna server usage.
-
-The documentation to realize it is located on the [mygrid webpage](http://dev.mygrid.org.uk/wiki/display/tav250/Installation+Guide). It consist mainly in the installation of a secured Tomcat  
-and some change in the sudo users so other people can run the java executable. This has to be done by giving some permission. In the documentation it is advised to use visudo to do it but (on ubuntu at least) it is better to create a file in the directory __/etc/sudoers.d/__ and creating a taverna file with the permission __0440__ which contains the following rules:
-
-    #Taverna configuration to have a secure taverna server
-    #The directives are coming from Taverna documentation: 
-    # http://dev.mygrid.org.uk/wiki/display/tav250/Installation+Guide
-
-    Defaults:taverna   !lecture, timestamp_timeout=0, passwd_tries=1
-    Runas_Alias       TAV = %vphhf
-    taverna            ALL=(TAV) NOPASSWD: ALL
-    
-taverna is the username of the account which will run taverna and vphhf is the name of group which can use Taverna Server.
 
