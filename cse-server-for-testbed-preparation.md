@@ -147,3 +147,45 @@ Move this file to the webapps directory:
 
     > mv TavernaServer-$taverna_server_version.war $TOMCAT_DIR/webapps/taverna-server.war
 
+##Installation of software needed to run the models on the testbed
+
+##Matlab
+
+Installation of matlab is pretty basic using their installer. This software is installed in /opt/MATLAB with some links in /usr/local/bin to start and run it easly (executable present in a regular PATH).
+
+###Parosol installation.
+
+Parosol is one of the software which is used by some of the models. For more information on this software consult [the official website](https://bitbucket.org/cflaig/parosol/).
+
+On the cse server used for tested most of the dependencies are already installed: 
+
+- mercurial (to download the source code)
+- hdf5 (1.8.11)
+- openmpi (1.4.5)
+
+One of the dependency, [Eigen v3](http://eigen.tuxfamily.org/index.php?title=Main_Page), need to be downloaded. Their are no installation for this software. Parosol just need to know where it is to get access to the headers. The installation steps can be easly reproduce using the following script:
+
+    #!/bin/bash 
+
+    #Download parosol source from bitbucket
+    hg clone https://bitbucket.org/cflaig/parosol
+
+    #use mpic++ to compile it with mpi. The provided script gae some information on how to do it.
+
+    #install eigen (not working with system version because the name of the directory is not the one expected)
+
+    wget -c http://bitbucket.org/eigen/eigen/get/3.2.4.tar.bz2
+    tar xvf 3.2.4.tar.bz2
+    mv eigen-* eigen3
+    EIGEN3_DIR=`pwd`
+
+    #Compile Parosol
+    cd parosol/build
+    cmake ../src \
+        -DCMAKE_CXX_COMPILER:FILEPATH=mpic++ \
+        -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
+        -DCMAKE_INSTALL_PREFIX:PATH="/opt/extras/parosol" \
+        -DCMAKE_CXX_FLAGS:STRING=-I$EIGEN3_DIR
+    make
+    sudo cp parosol /usr/local/bin
+
