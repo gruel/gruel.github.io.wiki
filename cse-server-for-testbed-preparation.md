@@ -189,3 +189,14 @@ One of the dependency, [Eigen v3](http://eigen.tuxfamily.org/index.php?title=Mai
     make
     sudo cp parosol /usr/local/bin
 
+#VPH-HF 
+
+##installation
+##usage
+
+* activate python environment:
+
+    source testbed/bin
+
+* use 
+    
