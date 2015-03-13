@@ -192,6 +192,9 @@ One of the dependency, [Eigen v3](http://eigen.tuxfamily.org/index.php?title=Mai
 #VPH-HF 
 
 ##installation
+
+Need to modify the file config.py in VPH-HF/web/django_rest_ws to adapt to our specific configuration.
+
 ##usage
 
 * activate python environment:
