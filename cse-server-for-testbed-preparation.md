@@ -213,3 +213,30 @@ Need to modify the file config.py in VPH-HF/web/django_rest_ws to adapt to our s
 
 * use 
     
+#Muscle installation
+
+[Muscle](http://www.qoscosgrid.org/trac/muscle) is a framework to do multiscale modelling. In our VPH-HF we are using Taverna for traditional workflows but we are trying to implement a message based version using Muscle to follow what the ICCS modellers are asking.
+
+## Installation
+
+On ubuntu 14.04:
+
+
+pre-requiste:
+
+    sudo apt-get install ruby-json 
+
+.. note:: 
+
+    Muscle documentation speak about ruby1.8 and the version installe on the server is 1.9. We will see if that will work.
+
+Download the source code:
+
+    curl -#O http://apps.man.poznan.pl/trac/muscle/downloads/MUSCLE-2.1.0-sources.zip
+    unzip MUSCLE-2.1.0-sources.zip
+    cd MUSCLE-2.1.0-sources/build/
+
+## Installation Module environment
+
+   sudo apt-get install environment-modules
+
