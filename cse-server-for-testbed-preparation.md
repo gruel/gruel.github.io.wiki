@@ -235,6 +235,7 @@ Download the source code:
     curl -#O http://apps.man.poznan.pl/trac/muscle/downloads/MUSCLE-2.1.0-sources.zip
     unzip MUSCLE-2.1.0-sources.zip
     cd MUSCLE-2.1.0-sources/build/
+    
 
 ## Installation Module environment
 
